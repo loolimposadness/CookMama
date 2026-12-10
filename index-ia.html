@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CookMama - Tu asistente de cocina inteligente</title>
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y ESTILOS GENERALES
+       ========================================================================== */
+    :root {
+      --color-fondo: #faf7f2;        /* Crema suave cocina cálida */
+      --color-blanco: #ffffff;
+      --color-primario: #e85d3f;     /* Terracota / Tomate */
+      --color-primario-oscuro: #c9482c;
+      --color-secundario: #2d4739;   /* Verde albahaca oscuro */
+      --color-nevera: #eef3f5;       /* Gris azulado suave para la nevera */
+      --color-borde: #d5dce0;
+      --color-texto: #2b2b2b;
+      --color-texto-suave: #666666;
+      --sombra-suave: 0 10px 28px rgba(0, 0, 0, 0.06);
+      --radio-borde: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .contenedor-general {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* ==========================================================================
+       2. SECCIÓN 1: PÁGINA DE INICIO / BIENVENIDA (PORTADA)
+       ========================================================================== */
+    .tarjeta-inicio {
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: 28px;
+      box-shadow: var(--sombra-suave);
+      overflow: hidden;
+    }
+
+    .barra-top-inicio {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      border-bottom: 2px solid var(--color-borde);
+    }
+
+    .logo-marca {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--color-secundario);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-marca span {
+      color: var(--color-primario);
+    }
+
+    .btn-bajar-app {
+      background-color: var(--color-primario);
+      color: var(--color-blanco);
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .btn-bajar-app:hover {
+      background-color: var(--color-primario-oscuro);
+      transform: translateY(-2px);
+    }
+
+    .hero-contenido {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: 32px;
+      padding: 44px 36px;
+      background: linear-gradient(135deg, #fffaf5 0%, var(--color-nevera) 100%);
+    }
+
+    .etiqueta-hero {
+      display: inline-block;
+      background-color: #fff0ec;
+      color: var(--color-primario-oscuro);
+      border: 1px solid var(--color-primario);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .hero-contenido h2 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      color: var(--color-secundario);
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-contenido h2 span {
+      color: var(--color-primario);
+    }
+
+    .hero-contenido p {
+      font-size: 1.05rem;
+      color: var(--color-texto-suave);
+      margin-bottom: 24px;
+    }
+
+    .botones-hero {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-principal {
+      background-color: var(--color-primario);
+      color: var(--color-blanco);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(232, 93, 63, 0.22);
+    }
+
+    .btn-principal:hover {
+      background-color: var(--color-primario-oscuro);
+    }
+
+    .btn-secundario {
+      background-color: var(--color-blanco);
+      color: var(--color-secundario);
+      border: 2px solid var(--color-borde);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .pasos-rapidos {
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .paso-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--color-fondo);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--color-borde);
+    }
+
+    .paso-icono {
+      font-size: 1.6rem;
+      background-color: var(--color-blanco);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       3. SECCIÓN 2: INTERFAZ PRINCIPAL DEL BOCETO (COOKMAMA APP)
+       ========================================================================== */
+    .marco-app-boceto {
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: 28px;
+      box-shadow: var(--sombra-suave);
+      overflow: hidden;
+    }
+
+    .distribucion-boceto {
+      display: grid;
+      grid-template-columns: 270px 1fr; /* Columna izquierda: Nevera | Derecha: Contenido */
+    }
+
+    /* --- MENÚ LATERAL IZQUIERDO ESTILO "NEVERA" --- */
+    .nevera-menu {
+      background-color: var(--color-nevera);
+      border-right: 2px solid var(--color-borde);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px;
+      gap: 16px;
+    }
+
+    .puerta-nevera {
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: 22px;
+      padding: 22px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .puerta-superior {
+      flex: 1.2;
+    }
+
+    .puerta-inferior {
+      flex: 1;
+    }
+
+    /* Manijas verticales dibujadas a la derecha de cada puerta */
+    .manija-nevera {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 48px;
+      background-color: #b0bec5;
+      border-radius: 6px;
+    }
+
+    .boton-nevera {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--color-texto);
+      background-color: var(--color-fondo);
+      border: 2px solid var(--color-borde);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-right: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .boton-nevera:hover {
+      background-color: var(--color-primario);
+      color: var(--color-blanco);
+      border-color: var(--color-primario);
+      transform: translateY(-2px);
+    }
+
+    .boton-nevera.destacado {
+      padding: 24px 14px;
+      background-color: #fff3ef;
+      border-color: var(--color-primario);
+      color: var(--color-primario-oscuro);
+    }
+
+    .boton-nevera.destacado:hover {
+      background-color: var(--color-primario);
+      color: var(--color-blanco);
+    }
+
+    .icono-btn {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    /* --- ÁREA DERECHA: CABECERA, BUSCADOR, 4 TARJETAS Y FUNCIONALIDADES --- */
+    .area-derecha {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cabecera-app {
+      padding: 24px 32px 16px;
+      position: relative;
+      text-align: center;
+    }
+
+    .cabecera-app h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--color-secundario);
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .cabecera-app h1 span {
+      color: var(--color-primario);
+    }
+
+    /* Botón "Menu" arriba a la derecha tal cual el boceto */
+    .boton-menu-superior {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-texto);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--color-texto);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .boton-menu-superior:hover {
+      background-color: var(--color-texto);
+      color: var(--color-blanco);
+    }
+
+    /* Barra horizontal larga superior */
+    .barra-navegacion {
+      max-width: 780px;
+      margin: 0 auto 14px;
+      background-color: var(--color-fondo);
+      border: 2px solid var(--color-borde);
+      border-radius: 50px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .barra-navegacion a {
+      text-decoration: none;
+      color: var(--color-texto);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .barra-navegacion a:hover {
+      color: var(--color-primario);
+    }
+
+    /* Barra más corta centrada de "Busqueda" */
+    .barra-busqueda {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: 50px;
+      padding: 6px 16px;
+    }
+
+    .barra-busqueda input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 0.95rem;
+      text-align: center;
+      background: transparent;
+      color: var(--color-texto);
+    }
+
+    /* --- ENCIMERA CON 4 TARJETAS DIVIDIDAS --- */
+    .zona-encimera {
+      position: relative;
+      padding: 28px 32px 36px;
+      border-bottom: 2px solid var(--color-borde);
+    }
+
+    /* Línea horizontal detrás de las 4 tarjetas */
+    .zona-encimera::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46%;
+      height: 2px;
+      background-color: var(--color-borde);
+      z-index: 0;
+    }
+
+    .rejilla-tarjetas {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .tarjeta-receta {
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tarjeta-receta:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primario);
+    }
+
+    .tarjeta-superior {
+      flex: 2;
+      background-color: #fdfbf7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-size: 2.5rem;
+    }
+
+    .tarjeta-inferior {
+      flex: 1;
+      border-top: 2px solid var(--color-borde);
+      padding: 12px;
+      text-align: center;
+      background-color: var(--color-blanco);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tarjeta-inferior h3 {
+      font-size: 0.95rem;
+      color: var(--color-secundario);
+      margin-bottom: 2px;
+    }
+
+    .tarjeta-inferior p {
+      font-size: 0.8rem;
+      color: var(--color-texto-suave);
+    }
+
+    /* --- CAJÓN INFERIOR: SECCIONES DE FUNCIONALIDADES --- */
+    .contenedor-secciones {
+      padding: 32px;
+      background-color: #fcfaf7;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .rejilla-funcionalidades {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .seccion-funcionalidad {
+      background-color: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: var(--radio-borde);
+      padding: 22px;
+    }
+
+    .seccion-funcionalidad:target {
+      border-color: var(--color-primario);
+      box-shadow: 0 0 0 3px rgba(232, 93, 63, 0.15);
+    }
+
+    .seccion-funcionalidad h2 {
+      font-size: 1.15rem;
+      color: var(--color-primario-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .seccion-funcionalidad p {
+      font-size: 0.92rem;
+      color: var(--color-texto-suave);
+      margin-bottom: 14px;
+    }
+
+    .etiqueta-accion {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-secundario);
+      background-color: var(--color-nevera);
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    /* ==========================================================================
+       4. PIE DE PÁGINA (FOOTER)
+       ========================================================================== */
+    footer {
+      background-color: var(--color-blanco);
+      border-top: 2px solid var(--color-borde);
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--color-texto-suave);
+    }
+
+    /* ==========================================================================
+       5. DISEÑO ADAPTABLE A MÓVILES (RESPONSIVE)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-contenido,
+      .rejilla-funcionalidades {
+        grid-template-columns: 1fr;
+      }
+
+      .rejilla-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 8px;
+      }
+
+      .distribucion-boceto {
+        grid-template-columns: 1fr;
+      }
+
+      .nevera-menu {
+        border-right: none;
+        border-bottom: 2px solid var(--color-borde);
+        order: 2;
+      }
+
+      .area-derecha {
+        order: 1;
+      }
+
+      .cabecera-app h1 {
+        font-size: 2.1rem;
+        margin-top: 32px;
+      }
+
+      .boton-menu-superior {
+        top: 14px;
+        right: 16px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+      }
+
+      .zona-encimera,
+      .contenedor-secciones,
+      .hero-contenido {
+        padding: 20px 16px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor-general">
+
+    <!-- =======================================================================
+         1. PÁGINA DE INICIO / BIENVENIDA (PORTADA)
+         ======================================================================= -->
+    <section id="inicio" class="tarjeta-inicio" aria-label="Bienvenida a CookMama">
+      <div class="barra-top-inicio">
+        <div class="logo-marca">Cook<span>Mama</span></div>
+        <a href="#app-principal" class="btn-bajar-app">Ir a la App ↓</a>
+      </div>
+
+      <div class="hero-contenido">
+        <div>
+          <span class="etiqueta-hero">🥗 Tu asistente de cocina inteligente</span>
+          <h2>Cocina delicioso con lo que ya tienes en tu <span>nevera</span></h2>
+          <p>
+            Haz una foto a tus ingredientes, descubre recetas personalizadas al instante,
+            guarda tus platos favoritos y comparte trucos con nuestra comunidad culinaria.
+          </p>
+          <div class="botones-hero">
+            <a href="#app-principal" class="btn-principal">Empezar a cocinar</a>
+            <a href="#funcionalidades" class="btn-secundario">Ver funcionalidades</a>
+          </div>
+        </div>
+
+        <div class="pasos-rapidos">
+          <div class="paso-item">
+            <div class="paso-icono">📸</div>
+            <div>
+              <strong>1. Toma una foto</strong>
+              <p style="font-size: 0.88rem; margin: 0;">Escanea tu nevera en segundos.</p>
+            </div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-icono">📖</div>
+            <div>
+              <strong>2. Guarda tus recetas</strong>
+              <p style="font-size: 0.88rem; margin: 0;">Organiza tus platos favoritos.</p>
+            </div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-icono">🤝</div>
+            <div>
+              <strong>3. Ayudas y Comunidad</strong>
+              <p style="font-size: 0.88rem; margin: 0;">Comparte trucos con otros cocineros.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. APLICACIÓN PRINCIPAL (ESTRUCTURA EXACTA DEL BOCETO)
+         ======================================================================= -->
+    <div id="app-principal" class="marco-app-boceto">
+      <div class="distribucion-boceto">
+
+        <!-- MENÚ LATERAL IZQUIERDO: NEVERA DIVIDIDA EN DOS PUERTAS CON MANIJAS -->
+        <aside class="nevera-menu" aria-label="Menú principal de funcionalidades">
+          <!-- Puerta superior -->
+          <div class="puerta-nevera puerta-superior">
+            <a href="#func-foto" class="boton-nevera destacado">
+              <span class="icono-btn">📸</span>
+              <span>Tomar foto</span>
+            </a>
+
+            <a href="#func-guardadas" class="boton-nevera">
+              <span class="icono-btn">📖</span>
+              <span>Receta guardada</span>
+            </a>
+
+            <div class="manija-nevera" aria-hidden="true"></div>
+          </div>
+
+          <!-- Puerta inferior -->
+          <div class="puerta-nevera puerta-inferior">
+            <a href="#func-comunidad" class="boton-nevera">
+              <span class="icono-btn">🤝</span>
+              <span>Ayudas / Comunidad</span>
+            </a>
+
+            <div class="manija-nevera" aria-hidden="true"></div>
+          </div>
+        </aside>
+
+        <!-- ÁREA DERECHA: CABECERA, BUSCADOR, 4 TARJETAS Y SECCIONES -->
+        <div class="area-derecha">
+          <header class="cabecera-app">
+            <!-- Botón Menu arriba a la derecha (vuelve a la portada de inicio) -->
+            <a href="#inicio" class="boton-menu-superior">☰ Menu / Inicio</a>
+
+            <h1>Cook<span>Mama</span></h1>
+
+            <!-- Barra larga horizontal del boceto -->
+            <nav class="barra-navegacion" aria-label="Navegación rápida">
+              <a href="#inicio">Inicio</a>
+              <a href="#recetas-destacadas">Explorar Recetas</a>
+              <a href="#func-foto">Escanear Nevera</a>
+              <a href="#func-guardadas">Mis Favoritas</a>
+              <a href="#func-comunidad">Comunidad</a>
+            </nav>
+
+            <!-- Barra centrada de "Busqueda" -->
+            <form class="barra-busqueda" role="search">
+              <input type="search" placeholder="🔍 Búsqueda de recetas o ingredientes..." aria-label="Búsqueda">
+            </form>
+          </header>
+
+          <main>
+            <!-- ZONA DE 4 TARJETAS DIVIDIDAS SOBRE LA ENCIMERA -->
+            <section id="recetas-destacadas" class="zona-encimera" aria-label="Recetas sugeridas">
+              <div class="rejilla-tarjetas">
+                <article class="tarjeta-receta">
+                  <div class="tarjeta-superior">🥗</div>
+                  <div class="tarjeta-inferior">
+                    <h3>Ensalada Fresca</h3>
+                    <p>15 min · Fácil</p>
+                  </div>
+                </article>
+
+                <article class="tarjeta-receta">
+                  <div class="tarjeta-superior">🍝</div>
+                  <div class="tarjeta-inferior">
+                    <h3>Pasta al Pesto</h3>
+                    <p>20 min · Media</p>
+                  </div>
+                </article>
+
+                <article class="tarjeta-receta">
+                  <div class="tarjeta-superior">🥘</div>
+                  <div class="tarjeta-inferior">
+                    <h3>Arroz Casero</h3>
+                    <p>35 min · Media</p>
+                  </div>
+                </article>
+
+                <article class="tarjeta-receta">
+                  <div class="tarjeta-superior">🥞</div>
+                  <div class="tarjeta-inferior">
+                    <h3>Tortitas Avena</h3>
+                    <p>10 min · Fácil</p>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- CAJÓN INFERIOR: SECCIÓN DEDICADA PARA CADA FUNCIONALIDAD -->
+            <div id="funcionalidades" class="contenedor-secciones">
+              <div class="rejilla-funcionalidades">
+                <!-- Funcionalidad 1 -->
+                <section id="func-foto" class="seccion-funcionalidad">
+                  <h2>📸 Tomar foto</h2>
+                  <p>Haz una fotografía al interior de tu nevera o despensa. La aplicación detecta tus ingredientes disponibles y te propone recetas al instante.</p>
+                  <span class="etiqueta-accion">Reconocimiento visual IA</span>
+                </section>
+
+                <!-- Funcionalidad 2 -->
+                <section id="func-guardadas" class="seccion-funcionalidad">
+                  <h2>📖 Receta guardada</h2>
+                  <p>Organiza tu propio recetario digital. Guarda tus platos favoritos, añade notas personales y consulta los pasos sin conexión mientras cocinas.</p>
+                  <span class="etiqueta-accion">Tu libro personal</span>
+                </section>
+
+                <!-- Funcionalidad 3 -->
+                <section id="func-comunidad" class="seccion-funcionalidad">
+                  <h2>🤝 Ayudas / Comunidad</h2>
+                  <p>¿Te falta un ingrediente o tienes dudas con una técnica? Pregunta a la comunidad, comparte trucos y descubre sustitutos culinarios.</p>
+                  <span class="etiqueta-accion">Foro y trucos en vivo</span>
+                </section>
+              </div>
+            </div>
+          </main>
+
+          <!-- PIE DE PÁGINA (FOOTER) -->
+          <footer>
+            <p><strong>CookMama App</strong> &copy; 2026 — Proyecto de Desarrollo Web</p>
+            <p>Equipo de desarrollo · Curso y Grupo</p>
+          </footer>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
